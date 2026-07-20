@@ -89,9 +89,21 @@ function beem_sms_config()
             'shorten_links' => [
                 'FriendlyName' => 'Shorten links in SMS',
                 'Type' => 'dropdown',
-                'Options' => 'Disabled,TinyURL,da.gd',
+                'Options' => 'Disabled,TinyURL,da.gd,YOURLS',
                 'Default' => 'Disabled',
-                'Description' => 'Shorten invoice/ticket links through a free service before sending, saving SMS characters. If the chosen service fails the other is tried; if both fail the full link is sent. Note: enabling this shares those URLs with the third-party service, and some carriers (notably in the US) filter messages containing public shortener domains.',
+                'Description' => 'Shorten invoice links before sending, saving SMS characters. TinyURL/da.gd are free public services (URLs are shared with them, and some carriers filter public shortener domains). YOURLS is your own shortener on a branded domain - best deliverability; set the two YOURLS fields below. If shortening fails, the full link is sent.',
+            ],
+            'yourls_url' => [
+                'FriendlyName' => 'YOURLS URL',
+                'Type' => 'text',
+                'Size' => '40',
+                'Description' => 'Only for YOURLS. The base URL of your YOURLS install, e.g. https://s.yourdomain.com (no trailing slash).',
+            ],
+            'yourls_signature' => [
+                'FriendlyName' => 'YOURLS signature token',
+                'Type' => 'password',
+                'Size' => '40',
+                'Description' => 'Only for YOURLS. The passwordless API signature from YOURLS admin > Tools > "Secure passwordless API call".',
             ],
             'homepage_panel' => [
                 'FriendlyName' => 'Client homepage panel',

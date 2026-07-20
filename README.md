@@ -48,9 +48,21 @@ Keep messages near 160 characters — longer texts are billed by Beem as multipl
 
 ## Link shortening
 
-WHMCS invoice links are long (`https://yourdomain/viewinvoice.php?id=1234`). Set **Shorten links in SMS** in the module configuration to `TinyURL` or `da.gd` and every `{link}` is shortened automatically before sending (results are cached; each URL is shortened once; nothing is called when the templates in use don't contain `{link}`). If the chosen service fails the other is tried, and if both fail the full link is sent — shortening can never block or delay-loop an SMS. **Ticket links are never shortened**: they carry an access code that opens the ticket without login, which doesn't belong on an enumerable public short URL.
+WHMCS invoice links are long (`https://yourdomain/viewinvoice.php?id=1234`). Set **Shorten links in SMS** in the module configuration and every `{link}` is shortened automatically before sending (results are cached; each URL is shortened once; nothing is called when the templates in use don't contain `{link}`). If shortening fails, the full link is sent — it can never block or delay-loop an SMS. **Ticket links are never shortened**: they carry an access code that opens the ticket without login, which doesn't belong on an enumerable short URL. Default is off.
 
-Trade-offs to know: the URLs are shared with the shortening service, and some carriers (notably in the US) filter messages containing public shortener domains. For a branded short domain, self-hosted [YOURLS](https://yourls.org) is the gold standard — a future integration candidate. Default is off.
+Three options:
+
+- **TinyURL** / **da.gd** — free, no signup. Easiest, but the URLs are shared with that third party, and some carriers (notably in the US) filter messages containing public shortener domains. If the chosen one fails the other is tried automatically.
+- **YOURLS** — your own [self-hosted shortener](https://yourls.org) on a branded domain (e.g. `s.yourdomain.com`). Best SMS deliverability, you own the data, and links never expire. Recommended if you can host it. There is no public fallback: a branded link never silently becomes a `tinyurl.com` link.
+
+### Using YOURLS
+
+1. Install YOURLS on a short domain or subdomain you control (e.g. `s.yourdomain.com`) — see the [YOURLS install guide](https://yourls.org/#Install). Give it a valid HTTPS certificate.
+2. In YOURLS admin, open **Tools** and copy the **secure passwordless API signature token**.
+3. In WHMCS: **System Settings > Addon Modules > Beem SMS > Configure**, set **Shorten links in SMS** to `YOURLS`, put your install's base URL in **YOURLS URL** (e.g. `https://s.yourdomain.com`, no trailing slash), and paste the token into **YOURLS signature token**. Save.
+4. Send yourself a test SMS with a template that contains `{link}` — the link should arrive as `https://s.yourdomain.com/xxxx`.
+
+The module calls `GET {YOURLS URL}/yourls-api.php?signature=…&action=shorturl&format=simple&url=…` and only accepts a response that is a URL on your exact YOURLS host, so a misconfiguration falls back to the full link rather than sending anything odd.
 
 ## International clients
 
