@@ -1,0 +1,19 @@
+{
+    "name": "khakidevs/whmcs-beem-sms",
+    "description": "Client SMS notifications for WHMCS via the Beem Africa SMS API. White-label, open source.",
+    "type": "whmcs-addon",
+    "license": "MIT",
+    "keywords": ["whmcs", "sms", "beem", "beem-africa", "notifications", "tanzania"],
+    "homepage": "https://github.com/khakidevs/whmcs-beem-sms",
+    "authors": [
+        {
+            "name": "Khaki Developers",
+            "homepage": "https://khaki.co.tz"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*"
+    }
+}

@@ -1,0 +1,5 @@
+# Normalize line endings: LF in the repo and on checkout (PHP runs on Linux).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary

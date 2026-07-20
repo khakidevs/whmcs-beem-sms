@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Syntax check
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+      - run: |
+          set -e
+          find . -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Build module zip
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          cd modules/addons
+          zip -r "../../beem_sms-${VERSION}.zip" beem_sms
+          cd ../..
+          ls -la beem_sms-*.zip
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: beem_sms-*.zip
+          generate_release_notes: true

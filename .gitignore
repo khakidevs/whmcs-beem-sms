@@ -1,0 +1,11 @@
+CLAUDE.md
+# Build artifacts (releases are built by CI; local zips for manual upload)
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.idea/
+.vscode/
+vendor/
+node_modules/
